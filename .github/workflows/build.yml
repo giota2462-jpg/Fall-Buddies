@@ -8,8 +8,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fall-buddies
     steps:
       - uses: actions/checkout@v4
+
+      - name: Unzip project
+        working-directory: .
+        run: |
+          ls -la
+          unzip -o ./*.zip
+          ls -la fall-buddies
 
       - uses: actions/setup-node@v4
         with:
@@ -44,4 +54,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fall-buddies-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: fall-buddies/android/app/build/outputs/apk/debug/app-debug.apk
